@@ -11,10 +11,11 @@ import {
 } from "./scorers/weather-scorer";
 import { ragDocAgent } from "./agents/rag-doc-agent";
 import { qdrantVector } from "./vectors/qdrant-vector";
+import { helpfullAssistant } from "./agents/helpfull-assistant";
 
 export const mastra = new Mastra({
   workflows: { weatherWorkflow, embedDocWorkflow },
-  agents: { weatherAgent, ragDocAgent },
+  agents: { weatherAgent, ragDocAgent, helpfullAssistant },
   scorers: {
     toolCallAppropriatenessScorer,
     completenessScorer,
