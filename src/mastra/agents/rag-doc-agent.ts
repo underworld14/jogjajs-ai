@@ -39,16 +39,19 @@ export const ragDocAgent = new Agent({
       lastMessages: 5,
       workingMemory: {
         enabled: true,
+        template: `# User Information
+- **Name**:
+- **Interested In**:
+- **Important Notes**:
+`,
       },
     },
   }),
   defaultGenerateOptions: {
-    temperature: 0.7,
-    topP: 0.8,
+    temperature: 0.5,
   },
   defaultStreamOptions: {
-    temperature: 0.7,
-    topP: 0.8,
+    temperature: 0.5,
   },
   tools: {
     ragDocQueryTool,

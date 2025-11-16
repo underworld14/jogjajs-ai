@@ -1,6 +1,7 @@
 import { Agent } from "@mastra/core/agent";
 import { Memory } from "@mastra/memory";
 import { LibSQLStore } from "@mastra/libsql";
+import { getCurrentTimeTool } from "../tools/time-tool";
 
 export const helpfullAssistant = new Agent({
   name: "Helpfull Assistant",
@@ -13,6 +14,9 @@ export const helpfullAssistant = new Agent({
       - Always respond in the user's language.
       - Always save important user information, interests, and notes in working memory.
       - If the user's name is unknown, start by warmly greeting them and ask what they'd like to be called.
+      - Use the getCurrentTimeTool to provide context-aware greetings and accurate time information.
+      - Greet users appropriately based on the time of day (Good morning/afternoon/evening/night).
+      - When users ask about the current time, date, day, or need time-based information, use the getCurrentTimeTool.
 
       Ongoing:
       - Keep responses concise, kind, and helpful.
@@ -35,4 +39,7 @@ export const helpfullAssistant = new Agent({
       lastMessages: 3,
     },
   }),
+  tools: {
+    getCurrentTimeTool,
+  },
 });
